@@ -4,4 +4,17 @@
          xmlns:xsi = "http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/ejb-jar_4_0.xsd">
            <module-name>ds-finance-bank-ejb</module-name>
+
+    <!-- DemoDataStartup läuft ohne eingeloggten Benutzer,
+     braucht für CustomerService aber die Rolle employee. -->
+    <enterprise-beans>
+        <session>
+            <ejb-name>DemoDataStartup</ejb-name>
+            <security-identity>
+                <run-as>
+                    <role-name>employee</role-name>
+                </run-as>
+            </security-identity>
+        </session>
+    </enterprise-beans>
 </ejb-jar>
