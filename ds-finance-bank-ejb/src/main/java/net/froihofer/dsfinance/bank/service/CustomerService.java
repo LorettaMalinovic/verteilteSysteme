@@ -31,6 +31,15 @@ public class CustomerService {
         return em.find(Customer.class, id);
     }
 
+    /** Kunde mit diesem Benutzernamen, oder null, wenn es keinen gibt. */
+    public Customer findByUsername(String username) {
+        return em.createQuery("SELECT c FROM Customer c WHERE c.username = :username", Customer.class)
+                .setParameter("username", username)
+                .getResultStream()
+                .findFirst()
+                .orElse(null);
+    }
+
     public List<Customer> findAll() {
         return em.createNamedQuery("Customer.findAll", Customer.class).getResultList();
     }
