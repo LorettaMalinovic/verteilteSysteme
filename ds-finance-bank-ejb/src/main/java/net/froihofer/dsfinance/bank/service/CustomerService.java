@@ -1,7 +1,7 @@
 package net.froihofer.dsfinance.bank.service;
 
 import net.froihofer.dsfinance.bank.entity.Customer;
-import jakarta.annotation.security.PermitAll;
+import jakarta.annotation.security.RolesAllowed;
 import jakarta.ejb.Stateless;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
@@ -12,12 +12,10 @@ import java.util.List;
  * EJB mit dem Datenbankzugriff für Kunden.
  * Wird später auch von Loris REST-Endpunkt aufgerufen.
  *
- * @PermitAll: Das Template stellt alle EJBs unter die Security-Domain "other";
- * ohne Angabe sperrt WildFly jede Methode. Für Teil 2 erlauben wir alle Aufrufe.
- * Später (Joels Teil) wird das durch @RolesAllowed("employee") ersetzt.
+ * @RolesAllowed("employee"): Nur Mitarbeiter dürfen Kunden anlegen und suchen.
  */
 @Stateless
-@PermitAll
+@RolesAllowed("employee")
 public class CustomerService {
 
     @PersistenceContext(unitName = "ds-finance-bank-persunit")
