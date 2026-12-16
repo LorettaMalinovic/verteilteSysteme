@@ -15,6 +15,7 @@
 
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <javafx.version>17.0.21</javafx.version>
   </properties>
 
   <dependencies>
@@ -41,6 +42,15 @@
       <artifactId>commons-lang3</artifactId>
       <version>${commons-lang.version}</version>
     </dependency>
+
+    <!-- JavaFX (Oberfläche des Mitarbeiter-Clients); ist seit Java 11 nicht mehr im JDK -->
+    <dependency>
+      <groupId>org.openjfx</groupId>
+      <artifactId>javafx-controls</artifactId>
+      <version>${javafx.version}</version>
+    </dependency>
+
+
 
     <!-- JAX-WS dependencies -->
     <dependency>
@@ -94,6 +104,15 @@
 
   <build>
     <plugins>
+      <!-- Starten mit: mvn -pl ds-finance-bank-client javafx:run -->
+      <plugin>
+        <groupId>org.openjfx</groupId>
+        <artifactId>javafx-maven-plugin</artifactId>
+        <version>0.0.8</version>
+        <configuration>
+          <mainClass>net.froihofer.dsfinance.bank.client.BankClient</mainClass>
+        </configuration>
+      </plugin>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-jar-plugin</artifactId>

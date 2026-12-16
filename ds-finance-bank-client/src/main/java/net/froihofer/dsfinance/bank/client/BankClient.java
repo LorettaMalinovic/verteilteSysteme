@@ -1,3 +1,34 @@
+package net.froihofer.dsfinance.bank.client;
+
+import javafx.application.Application;
+import net.froihofer.dsfinance.bank.client.ui.BankClientApp;
+
+/**
+ * Startpunkt des Mitarbeiter-Clients (JavaFX-Desktop-Anwendung).
+ *
+ * Diese Klasse erbt absichtlich NICHT von javafx.application.Application:
+ * Nur so startet JavaFX auch direkt aus IntelliJ bzw. mit "java -jar",
+ * ohne dass man --module-path und --add-modules angeben muss.
+ *
+ * Ablauf:
+ * 1. Login -> GET /api/auth/me prüft Benutzer und Rolle "employee".
+ * 2. Hauptfenster mit Kundenverwaltung (REST + JPA am Server)
+ *    und Aktienhandel (REST -> Bankserver -> SOAP -> Börse).
+ *
+ * Optionale Einstellungen beim Start:
+ *   -Dbank.url=http://localhost:8080/ds-finance-bank-web/api
+ *   -Dbank.user=employee
+ */
+public class BankClient {
+
+    public static void main(String[] args) {
+        Application.launch(BankClientApp.class, args);
+    }
+}
+
+
+
+
 /*
 
 package net.froihofer.dsfinance.bank.client;

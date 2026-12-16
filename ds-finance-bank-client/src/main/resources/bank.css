@@ -1,0 +1,231 @@
+/* Aussehen des Mitarbeiter-Clients, angelehnt an das Mockup. */
+
+.root {
+    -fx-font-size: 14px;
+    -fx-background-color: white;
+}
+
+.page-root {
+    -fx-background-color: white;
+}
+
+/* ---------- Kopfzeile ---------- */
+.header {
+    -fx-background-color: #182030;
+    -fx-padding: 14;
+}
+
+.header-title {
+    -fx-text-fill: white;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.header-icon {
+    -fx-fill: white;
+}
+
+.header-info {
+    -fx-text-fill: #c8d0dc;
+    -fx-font-size: 13px;
+}
+
+/* ---------- Menüleiste ---------- */
+.nav {
+    -fx-background-color: #eceff4;
+    -fx-padding: 9 8 9 8;
+}
+
+.nav-item {
+    -fx-text-fill: #6b7280;
+    -fx-cursor: hand;
+}
+
+.nav-item:hover {
+    -fx-text-fill: #111827;
+}
+
+.nav-item.active {
+    -fx-text-fill: #1e40af;
+}
+
+/* ---------- Seiten ---------- */
+.page {
+    -fx-background-color: white;
+    -fx-padding: 18 14 14 14;
+}
+
+.form {
+    -fx-spacing: 8;
+}
+
+.title {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #111827;
+    -fx-padding: 0 0 2 0;
+}
+
+.field-label {
+    -fx-font-size: 15px;
+    -fx-text-fill: #6b7280;
+    -fx-padding: 6 0 0 0;
+}
+
+.info-text {
+    -fx-font-size: 15px;
+    -fx-text-fill: #6b7280;
+}
+
+/* ---------- Eingabefelder ---------- */
+.text-field, .password-field {
+    -fx-font-size: 15px;
+    -fx-background-color: white;
+    -fx-background-radius: 6;
+    -fx-border-color: #e2e5ea;
+    -fx-border-radius: 6;
+    -fx-padding: 9 10 9 10;
+}
+
+.text-field:focused, .password-field:focused {
+    -fx-border-color: #1e40af;
+}
+
+/* Suchfeld: Rahmen sitzt außen um Lupe + Textfeld */
+.search-box {
+    -fx-background-color: white;
+    -fx-background-radius: 6;
+    -fx-border-color: #e2e5ea;
+    -fx-border-radius: 6;
+    -fx-padding: 0 0 0 12;
+}
+
+.search-box:focused {
+    -fx-border-color: #1e40af;
+}
+
+.search-box .search-field,
+.search-box .search-field:focused {
+    -fx-border-color: transparent;
+    -fx-background-color: transparent;
+    -fx-padding: 9 10 9 0;
+}
+
+.search-icon {
+    -fx-fill: #111827;
+}
+
+/* ---------- Buttons ---------- */
+.button {
+    -fx-cursor: hand;
+}
+
+.primary {
+    -fx-background-color: #1e40af;
+    -fx-background-radius: 6;
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
+    -fx-padding: 8 16 8 16;
+}
+
+.primary:hover {
+    -fx-background-color: #1a3693;
+}
+
+.secondary {
+    -fx-background-color: #eceff4;
+    -fx-background-radius: 5;
+    -fx-text-fill: #111827;
+    -fx-font-size: 13px;
+    -fx-padding: 4 16 4 16;
+}
+
+.secondary:hover {
+    -fx-background-color: #dde2ea;
+}
+
+.small-button {
+    -fx-font-size: 13px;
+    -fx-padding: 4 16 4 16;
+}
+
+.button:disabled {
+    -fx-opacity: 0.6;
+}
+
+/* ---------- Meldungen ---------- */
+.message {
+    -fx-font-size: 13px;
+    -fx-padding: 9 10 9 10;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+}
+
+.message.success {
+    -fx-background-color: #eefbf1;
+    -fx-border-color: #c9ead2;
+    -fx-text-fill: #1e7b34;
+}
+
+.message.error {
+    -fx-background-color: #fdeeee;
+    -fx-border-color: #f3c7c4;
+    -fx-text-fill: #b42318;
+}
+
+.message.info {
+    -fx-background-color: #eceff4;
+    -fx-border-color: #dde2ea;
+    -fx-text-fill: #6b7280;
+}
+
+/* ---------- Kundenkarten ---------- */
+.card {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-border-color: #e2e5ea;
+    -fx-border-radius: 8;
+    -fx-padding: 12 10 10 10;
+}
+
+.card.selected {
+    -fx-border-color: #1e40af;
+}
+
+.card-name {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #111827;
+}
+
+.card-text {
+    -fx-font-size: 14px;
+    -fx-text-fill: #6b7280;
+}
+
+.card-text.small {
+    -fx-font-size: 13px;
+}
+
+/* ---------- Scrollbereich und Tabelle ---------- */
+.scroll-pane, .scroll-pane > .viewport {
+    -fx-background-color: white;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+.table-view {
+    -fx-background-color: white;
+    -fx-border-color: #e2e5ea;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+}
+
+.table-view .column-header {
+    -fx-background-color: #eceff4;
+    -fx-font-weight: bold;
+}
+
+.table-row-cell {
+    -fx-cell-size: 30px;
+}
